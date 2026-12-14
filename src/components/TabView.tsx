@@ -850,7 +850,9 @@ export const TabView: React.FC<TabViewProps> = ({
           onDeleteItem={handleDeleteLancamentoManualMensal}
         />
       )}
-      {tab === 'apresentacao_grupo' && <ApresentacaoGrupoView contaNome={contaNome} />}
+      {tab === 'apresentacao_grupo' && (
+        <ApresentacaoGrupoView contaNome={contaNome} culturaSafras={culturaSafras} pecuariaBovina={pecuariaBovina} producaoAnimal={producaoAnimal} />
+      )}
 
       {tab !== 'fornecedores' &&
         tab !== 'resumo' &&

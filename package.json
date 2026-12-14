@@ -13,10 +13,11 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts"
   },
-  "//overrides": "Correções de segurança em dependências transitivas do Next 15. O Next fixa postcss 8.4.31 (GHSA-qx2v-qp2m-jg93 e outros 3) e traz sharp 0.34.x (CVEs de libvips) — a linha 15.x não recebeu backport, e a correção oficial exige subir para o Next 16 (breaking). Ambas as versões forçadas aqui são patches dentro da mesma major. Remover quando o projeto migrar para o Next 16.",
+  "//overrides": "Correções de segurança em dependências transitivas do Next 15. O Next fixa postcss 8.4.31 (GHSA-qx2v-qp2m-jg93 e outros 3) e traz sharp 0.34.x (CVEs de libvips) — a linha 15.x não recebeu backport, e a correção oficial exige subir para o Next 16 (breaking). Ambas as versões forçadas aqui são patches dentro da mesma major. Remover quando o projeto migrar para o Next 16. image-size: o pptxgenjs 4.0.1 declara image-size ^1.2.1 (GHSA-5p2g-fcmc-qvqq/GHSA-w3rx-r6r6-pgpr) mas nunca o importa (o único uso está comentado no bundle) — forçado para a 2.x corrigida só para zerar o audit; remover quando o pptxgenjs atualizar a dependência.",
   "overrides": {
     "postcss": "^8.5.26",
-    "sharp": "^0.35.3"
+    "sharp": "^0.35.3",
+    "image-size": "^2.0.4"
   },
   "dependencies": {
     "@prisma/client": "^6.3.1",
@@ -24,6 +25,7 @@
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "next": "^15.1.6",
+    "pptxgenjs": "4.0.1",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "recharts": "^3.0.0",
